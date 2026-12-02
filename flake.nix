@@ -22,8 +22,8 @@
             nativeBuildInputs = [ pkgs.typst ];
 
             buildPhase = ''
-              typst compile --root . --input data=../../data/cv.example.yaml resumes/en/resume.typ resume.pdf
-              typst compile --root . --input data=../../data/cv.example.yaml resumes/pt-br/curriculo.typ curriculo.pdf
+              typst compile --root . --input example=true resumes/en/resume.typ resume.pdf
+              typst compile --root . --input example=true resumes/pt-br/curriculo.typ curriculo.pdf
             '';
 
             installPhase = ''
@@ -39,6 +39,31 @@
             name = "build-local-cvs";
             runtimeInputs = [ pkgs.typst ];
             text = ''
+              if [ -f ".env" ]; then
+                set -a
+                # shellcheck disable=SC1091
+                source .env
+                set +a
+              fi
+
+              env_args=()
+              for pair in \
+                "name:''${CV_NAME:-}" \
+                "handle:''${CV_HANDLE:-}" \
+                "location:''${CV_LOCATION:-}" \
+                "phone:''${CV_PHONE:-}" \
+                "email:''${CV_EMAIL:-}" \
+                "linkedin:''${CV_LINKEDIN:-}" \
+                "github:''${CV_GITHUB:-}" \
+                "site_url:''${CV_SITE_URL:-}"
+              do
+                key="''${pair%%:*}"
+                val="''${pair#*:}"
+                if [ -n "$val" ]; then
+                  env_args+=(--input "$key=$val")
+                fi
+              done
+
               OUT_DIR="output"
               mkdir -p "$OUT_DIR"
 
@@ -46,8 +71,8 @@
                 local rel_data_path="$1"
                 local name="$2"
                 mkdir -p "$OUT_DIR/$name"
-                typst compile --root . --input "data=../../$rel_data_path" resumes/en/resume.typ "$OUT_DIR/$name/resume.pdf"
-                typst compile --root . --input "data=../../$rel_data_path" resumes/pt-br/curriculo.typ "$OUT_DIR/$name/curriculo.pdf"
+                typst compile --root . --input "data=../../$rel_data_path" "''${env_args[@]}" resumes/en/resume.typ "$OUT_DIR/$name/resume.pdf"
+                typst compile --root . --input "data=../../$rel_data_path" "''${env_args[@]}" resumes/pt-br/curriculo.typ "$OUT_DIR/$name/curriculo.pdf"
                 echo "Built $OUT_DIR/$name/{resume,curriculo}.pdf"
               }
 

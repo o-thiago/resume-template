@@ -30,7 +30,8 @@ Thumbs.db
 .idea
 result
 
-# Local-only personal & role-specific CVs
+# Local-only personal & role-specific CVs and env overrides
+.env
 data/cv.yaml
 data/roles/*.yaml
 data/roles/*.yml
