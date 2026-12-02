@@ -25,14 +25,15 @@ Thumbs.db
 *.nav
 *.snm
 *.vrb
-*.fdb_latexmk
 *.xdv
 
 .idea
 result
 
-# Data generated from cv-data
-data/
+# Local-only personal & role-specific CVs
+data/cv.yaml
+data/roles/*.yaml
+data/roles/*.yml
 
 # Compiled PDFs and local role outputs
 output/

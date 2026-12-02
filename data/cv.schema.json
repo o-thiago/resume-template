@@ -1,0 +1,216 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/o-thiago/cv-data/main/cv.schema.json",
+  "title": "Central Curriculum Vitae Schema",
+  "description": "JSON Schema defining structured, multilingual Curriculum Vitae data for Typst resumes and static portfolio generation.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URI or relative path to the JSON Schema."
+    },
+    "en": {
+      "$ref": "#/definitions/LanguageCV",
+      "description": "English resume dataset."
+    },
+    "pt": {
+      "$ref": "#/definitions/LanguageCV",
+      "description": "Brazilian Portuguese resume dataset."
+    }
+  },
+  "patternProperties": {
+    "^[a-z]{2}(-[a-z0-9A-Z]+)?$": {
+      "$ref": "#/definitions/LanguageCV"
+    }
+  },
+  "definitions": {
+    "ExperienceEntry": {
+      "type": "object",
+      "required": ["company", "location", "role", "date", "bullets"],
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "type": "string",
+          "description": "Company, institution, or organization name."
+        },
+        "location": {
+          "type": "string",
+          "description": "City, state/province, and country."
+        },
+        "role": {
+          "type": "string",
+          "description": "Professional title or academic role."
+        },
+        "date": {
+          "type": "string",
+          "description": "Period of activity (e.g. 'Jan 2025 - Dec 2025')."
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Key achievements, responsibilities, and technologies."
+        }
+      }
+    },
+    "EducationEntry": {
+      "type": "object",
+      "required": ["institution", "location", "degree", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "institution": {
+          "type": "string",
+          "description": "Academic institution, university, or school."
+        },
+        "location": {
+          "type": "string",
+          "description": "City, state/province, and country."
+        },
+        "degree": {
+          "type": "string",
+          "description": "Degree, major, or qualification."
+        },
+        "date": {
+          "type": "string",
+          "description": "Attendance or graduation period (e.g. 'Feb 2026 - Dec 2029')."
+        }
+      }
+    },
+    "SkillEntry": {
+      "type": "object",
+      "required": ["label", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Skill category label (e.g. 'Languages & Frameworks')."
+        },
+        "value": {
+          "type": "string",
+          "description": "Comma-delimited list of technologies, tools, or proficiencies."
+        }
+      }
+    },
+    "LanguageCV": {
+      "type": "object",
+      "required": [
+        "name",
+        "handle",
+        "location",
+        "phone",
+        "email",
+        "linkedin",
+        "github",
+        "site_url",
+        "lang",
+        "summary_title",
+        "summary",
+        "experience_title",
+        "experience",
+        "education_title",
+        "education",
+        "skills_title",
+        "skills",
+        "certifications_title",
+        "certifications"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full professional name."
+        },
+        "handle": {
+          "type": "string",
+          "description": "Online handle / username."
+        },
+        "location": {
+          "type": "string",
+          "description": "Primary residence / location."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact telephone number with country code."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Primary contact email address."
+        },
+        "linkedin": {
+          "type": "string",
+          "format": "uri",
+          "description": "Full LinkedIn profile URL."
+        },
+        "github": {
+          "type": "string",
+          "format": "uri",
+          "description": "Full GitHub profile URL."
+        },
+        "site_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Personal website or portfolio URL."
+        },
+        "lang": {
+          "type": "string",
+          "description": "ISO 639-1 language code (e.g. 'en', 'pt')."
+        },
+        "summary_title": {
+          "type": "string",
+          "description": "Heading text for the summary section."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Professional bio / executive summary."
+        },
+        "experience_title": {
+          "type": "string",
+          "description": "Heading text for the experience section."
+        },
+        "experience": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ExperienceEntry"
+          },
+          "description": "List of professional and research experience entries."
+        },
+        "education_title": {
+          "type": "string",
+          "description": "Heading text for the education section."
+        },
+        "education": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EducationEntry"
+          },
+          "description": "List of academic education entries."
+        },
+        "skills_title": {
+          "type": "string",
+          "description": "Heading text for the skills section."
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SkillEntry"
+          },
+          "description": "List of skill groupings."
+        },
+        "certifications_title": {
+          "type": "string",
+          "description": "Heading text for the certifications section."
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of certifications, Olympiad honors, and awards."
+        }
+      }
+    }
+  }
+}
