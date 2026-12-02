@@ -14,10 +14,21 @@ Creates a tailored CV in `data/roles/<slug>.yaml` (git-ignored) derived from the
 
 ## Directory Layout
 
-- **Master CV (input, local-only):** `data/cv.yaml`
+- **Master CV (input, local-only):** `data/cv.yaml` — complete generalist archive (may span 2 pages; condense items into grouped categories instead of deleting history).
+- **Sub-Master CVs (base templates, git-ignored):**
+  - `data/roles/pibic.yaml` — Academic research / Iniciação Científica (PIBIC).
+  - `data/roles/internacional.yaml` — International remote software engineering roles (US/EU, 1-page).
+  - `data/roles/estagio-nacional.yaml` — Brazilian dev/tech internships (1-page).
 - **Schema:** `data/cv.schema.json`
-- **Role CVs (output, git-ignored):** `data/roles/<slug>.yaml`
+- **Role CVs (output, git-ignored):** `data/roles/<slug>.yaml` — specific branches derived from the closest sub-master (or `data/cv.yaml` if none applies).
 - **Compiled PDFs (output, git-ignored):** `output/<slug>/{resume,curriculo}.pdf`
+
+## Page-Length & Condensing Policy (Early-Career Stage)
+
+While the candidate is an early-career Computer Science undergraduate, an overly long resume dilutes impact:
+- **Industry / Internship CVs (`internacional`, `estagio-nacional`, and their branches):** Strictly target **1 page**. Condense bullets and group related awards/certifications rather than letting the PDF spill onto a second page.
+- **Academic / PIBIC CVs (`pibic` and its branches):** Keep concise and scannable (1–2 pages max), prioritizing research groups, co-authorship, olympiads, and academic events.
+- **Master CV (`data/cv.yaml`):** Preserve full history; when it grows too long, **condense and group** related entries instead of deleting facts.
 
 ## Workflow
 
@@ -36,7 +47,9 @@ Creates a tailored CV in `data/roles/<slug>.yaml` (git-ignored) derived from the
   ```
 
 ### 3. Tailor Content (ATS + HR Optimization — Natural, Human Tone)
-**Strict truthfulness rule:** Never invent jobs, degrees, dates, projects, or skills not present in `data/cv.yaml`. Only reframe, prioritize, and condense real experience.
+**Strict truthfulness & zero exaggeration rule (critical):**
+- Never invent jobs, degrees, dates, projects, or skills not present in `data/cv.yaml`.
+- **Never exaggerate, inflate, or alter the meaning of real activities when shortening bullets** (e.g., do not turn *"conducted technical training for incoming students"* into *"led workshops"* or inflate a support task into *"architected"*). When condensing, stay strictly faithful to what was actually done—never extrapolate or embellish.
 
 **Humanized, non-AI writing style (critical):**
 - **Formal, direct, and natural:** Write like a real person describing their own work clearly and objectively. Prefer short, concrete sentences over inflated corporate phrasing.

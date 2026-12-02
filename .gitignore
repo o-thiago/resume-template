@@ -39,3 +39,6 @@ data/roles/*.yml
 # Compiled PDFs and local role outputs
 output/
 *.pdf
+
+# AI
+.playwright-mcp
