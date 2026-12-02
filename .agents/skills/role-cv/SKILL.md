@@ -35,16 +35,21 @@ Creates a tailored CV in `data/roles/<slug>.yaml` (git-ignored) derived from the
   # yaml-language-server: $schema=../cv.schema.json
   ```
 
-### 3. Tailor Content (ATS + HR Optimization)
+### 3. Tailor Content (ATS + HR Optimization — Natural, Human Tone)
 **Strict truthfulness rule:** Never invent jobs, degrees, dates, projects, or skills not present in `data/cv.yaml`. Only reframe, prioritize, and condense real experience.
 
-- **Summary (`summary`):** Rewrite to directly align with the target role in 3–4 concise sentences, incorporating the role's primary keywords naturally.
+**Humanized, non-AI writing style (critical):**
+- **Formal, direct, and natural:** Write like a real person describing their own work clearly and objectively. Prefer short, concrete sentences over inflated corporate phrasing.
+- **No keyword stuffing or forced alignment:** Never shoe-horn job-posting buzzwords the candidate hasn't actually practiced (e.g., avoid forced lines like *"with strong interest in applying X to Y"* just to match a keyword). Let relevance come naturally from choosing and ordering real experience and skills.
+- **Avoid AI clichés:** Do not use overused LLM phrasing in English (*"leveraging"*, *"spearheading"*, *"streamlining"*, *"ensuring parity"*, *"mission-critical"*, *"strict adherence"*) or Portuguese (*"com forte interesse em"*, *"garantindo paridade entre ambientes"*, *"acelerando o onboarding"*, *"garantindo continuidade operacional"*, *"em estrita conformidade com"*, *"soluções tecnológicas aplicadas"*).
+- **Keep real job titles:** Preserve original role titles from `data/cv.yaml` without inflating them or adding artificial parenthetical subtitles.
+
+- **Summary (`summary`):** 2–3 direct, natural sentences grounded in real background (education, main stack, and relevant experience). No forced flattery toward the posting.
 - **Experience (`experience`):**
   - Keep all relevant positions; condense or trim unrelated bullets to maintain scannability (aim for single-page density).
-  - Lead each bullet with a strong action verb, concrete technology/method, and outcome.
-  - Mirror exact terminology from the target description where accurate (e.g., "REST APIs", "CI/CD", "reproducible environments", "scientific dissemination").
+  - Lead each bullet with a plain, concrete verb describing what was actually built, maintained, or done.
   - For **academic/research** applications, emphasize research groups, publications, co-authorship, methodology, and presentations.
-  - For **industry/engineering** roles, emphasize architecture, delivery, tooling, automation, and reliability.
+  - For **industry/engineering** roles, emphasize what was developed, databases/tools used, and practical outcomes.
 - **Skills (`skills`):** Reorder categories and items so the highest-priority skills from the target description appear first.
 - **Education & Certifications (`education`, `certifications`):** Keep accurate; prioritize academic honors/olympiads for research/internships and technical credentials for industry roles.
 - **Bilingual (`en` and `pt`):** Populate both `en` and `pt` keys conforming to `data/cv.schema.json` so both `resume.pdf` and `curriculo.pdf` compile cleanly.

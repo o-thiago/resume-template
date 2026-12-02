@@ -1,31 +1,5 @@
 {
   "nodes": {
-    "cv-data": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": [
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1789858775,
-        "narHash": "sha256-af9ixL6DVHlqcOIM9cls/QzFlqfwQKgcOmWQOs5wkrk=",
-        "owner": "o-thiago",
-        "repo": "cv-data",
-        "rev": "2ad36a4f452e817cdb97118bcb11af27e3178777",
-        "type": "github"
-      },
-      "original": {
-        "owner": "o-thiago",
-        "repo": "cv-data",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -77,7 +51,6 @@
     },
     "root": {
       "inputs": {
-        "cv-data": "cv-data",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
         "systems": "systems"
