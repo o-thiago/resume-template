@@ -31,8 +31,9 @@ Thumbs.db
 .idea
 result
 
-# Data generated from cv-data flake
+# Data generated from cv-data
 data/
 
-# Compiled PDFs
+# Compiled PDFs and local role outputs
+output/
 *.pdf
